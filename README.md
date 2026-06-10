@@ -19,4 +19,25 @@ pip install -r requirements.txt
 Notebooks are jupytext-paired: edit the `.py`, the `.ipynb` regenerates.
 
 ## Reproduce
-`pytest` runs the cleaning unit tests. Re-run notebooks 01→04 to rebuild artifacts.
+`pytest` runs the cleaning unit tests (8 passing). Re-run notebooks 01→04 to rebuild artifacts.
+
+## Results
+- **Cleaned dataset:** `data/processed/marvel_dc_clean.parquet` (+ `.csv`) —
+  23,272 characters × 13 tidy columns. Marvel 16,376 / DC 6,896. See
+  [`docs/data_dictionary.md`](docs/data_dictionary.md) for the full schema and
+  cleaning decisions.
+- **Figure gallery:** `reports/figures/` — alignment / gender / identity / alive
+  status by universe (PNG), plus interactive "characters per year" and
+  "alignment share" (HTML).
+- **What we did that the two community notebooks didn't:** coalesced the
+  mutually-exclusive `Year` (Marvel) / `YEAR` (DC) columns into one `year`
+  (missing dropped from ~33–71% to 3.8%), stripped the `" Characters"/" Eyes"/
+  " Hair"` suffixes, and kept missing values missing (no fake median imputation
+  of debut year).
+
+## Cleaning module
+Reusable, tested logic lives in `src/capes/` (`io.py`, `clean.py`, `viz.py`) so a
+future web app can import the exact same pipeline and clean artifact.
+
+> **Auth note:** the Kaggle CLI ≥2.2 reads a token file at `~/.kaggle/access_token`
+> (`chmod 600`). Generate one at <https://www.kaggle.com/settings/api>. Never commit it.
