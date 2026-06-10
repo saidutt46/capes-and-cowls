@@ -21,3 +21,5 @@ GEMINI.md
 # never commit secrets
 kaggle.json
 .kaggle/
+.env
+.firecrawl/
