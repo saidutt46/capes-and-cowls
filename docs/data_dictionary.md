@@ -51,4 +51,27 @@ column.
 
 ## Cleaned schema (`marvel_dc_clean`)
 
-_Filled in by 03_clean._
+23,272 rows × 13 columns. Written to `data/processed/marvel_dc_clean.{parquet,csv}`.
+
+| Column | dtype | Null % | Meaning |
+|--------|-------|--------|---------|
+| `page_id` | Int64 | 0.0 | Wiki page id (identifier only — not a feature). |
+| `name` | string | 0.0 | Character name. Unique. |
+| `universe` | category | 0.0 | `Marvel` (16,376) or `DC` (6,896). From raw `publisher`. |
+| `identity` | category | 24.8 | `Secret` / `Public` / `No Dual` / `Known to Authorities` / `Unknown`. |
+| `align` | category | 14.7 | `Good` / `Bad` / `Neutral` (3 `Reformed Criminals` folded into Neutral). |
+| `eye` | category | 57.6 | Eye colour, suffix stripped (`Hazel`, `Blue`, …). |
+| `hair` | category | 28.1 | Hair colour, suffix stripped (`Brown`, `Black`, …). |
+| `sex` | category | 4.2 | `Male` / `Female` / `Other` (4 rare non-binary values folded into Other). |
+| `gsm` | category | 99.3 | Gender/sexual-minority status, suffix stripped. Very sparse — keep for niche analysis only. |
+| `alive` | category | 0.0 | `Living` / `Deceased`. |
+| `appearances` | Int64 | 6.2 | Appearance count. Right-skewed — use a log axis. **Not imputed.** |
+| `first_appearance` | string | 3.8 | Raw debut string (per-publisher format). Kept for reference; trust `year` for the year. |
+| `year` | Int64 | 3.8 | Debut year, coalesced from raw `Year` (Marvel) + `YEAR` (DC). Range **1935–2013**. **Not imputed.** |
+
+### NaN policy
+Missing values are **kept as `<NA>`**, never imputed — especially `year` and
+`appearances` (median-imputing a debut year would invent history; this is the
+concrete mistake the Hossein reference notebook makes). Downstream charts drop NA
+per-axis as needed. Suffix stripping uses pandas `string` dtype so real NaNs never
+become the literal string `"nan"` (the other Hossein bug).
