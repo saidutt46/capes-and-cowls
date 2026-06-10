@@ -12,6 +12,12 @@ data/interim/*
 # reference notebooks are others' work, reproduced by 01_acquire
 reference/*
 !reference/.gitkeep
+# planning / agent docs — kept local-only, not for the public repo
+docs/superpowers/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
 # never commit secrets
 kaggle.json
 .kaggle/
