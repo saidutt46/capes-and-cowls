@@ -9,6 +9,9 @@ data/interim/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !reports/figures/.gitkeep
+# reference notebooks are others' work, reproduced by 01_acquire
+reference/*
+!reference/.gitkeep
 # never commit secrets
 kaggle.json
 .kaggle/
