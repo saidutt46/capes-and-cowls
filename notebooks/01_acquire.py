@@ -25,9 +25,7 @@
 # (Never commit the token.)
 
 # %%
-import subprocess, sys
-from pathlib import Path
-sys.path.insert(0, "../src")
+import subprocess
 from capes import io
 
 DATASET = "ibrahimqasimi/marvel-dc-comic-characters-database"

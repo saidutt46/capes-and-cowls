@@ -17,7 +17,7 @@
 # saved under `reports/figures/`. Marvel = red, DC = blue throughout.
 
 # %%
-import sys; sys.path.insert(0, "../src")
+# %matplotlib inline
 import pandas as pd, seaborn as sns, matplotlib.pyplot as plt
 import plotly.express as px
 from capes import io, viz

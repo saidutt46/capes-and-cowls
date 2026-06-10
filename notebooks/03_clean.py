@@ -18,7 +18,6 @@
 # app consumes. The cleaning logic is unit-tested in `tests/test_clean.py`.
 
 # %%
-import sys; sys.path.insert(0, "../src")
 import pandas as pd
 from capes import io, clean
 

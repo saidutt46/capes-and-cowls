@@ -2,12 +2,18 @@
 
 Exploration and visualization of the Kaggle Marvel + DC Comic Characters Database.
 
-## Setup
+## Setup (one time)
 ```bash
+cd ~/Code/ml/capes-and-cowls
 pyenv local 3.11.9
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install -e .                 # makes `from capes import ...` work anywhere
+# Kaggle token (CLI >=2.2): https://www.kaggle.com/settings/api
+printf '%s' '<KGAT_token>' > ~/.kaggle/access_token && chmod 600 ~/.kaggle/access_token
+# Optional: register the venv so VS Code lists it as a kernel
+python -m ipykernel install --user --name capes-and-cowls --display-name "Python (capes-and-cowls)"
 ```
 
 ## Notebooks (run in order)
@@ -17,6 +23,20 @@ pip install -r requirements.txt
 4. `notebooks/04_visualize` — chart gallery → `reports/figures/`
 
 Notebooks are jupytext-paired: edit the `.py`, the `.ipynb` regenerates.
+
+### Run end-to-end
+**Terminal (headless, reproducible):**
+```bash
+source .venv/bin/activate
+cd notebooks
+for nb in 01_acquire 02_explore 03_clean 04_visualize; do
+  jupyter nbconvert --to notebook --execute --inplace $nb.ipynb
+done
+```
+**VS Code:** open a notebook → pick the **Python (capes-and-cowls)** kernel
+(top-right) → Run All. Run 01→04 in order. The plotting notebooks force
+`%matplotlib inline`, so charts render in-cell (no GUI window that would otherwise
+hang the kernel).
 
 ## Reproduce
 `pytest` runs the cleaning unit tests (8 passing). Re-run notebooks 01→04 to rebuild artifacts.

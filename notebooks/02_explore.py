@@ -18,8 +18,8 @@
 # columns, the per-publisher date formats, the categorical suffixes).
 
 # %%
-import sys; sys.path.insert(0, "../src")
-import pandas as pd, missingno as msno, matplotlib.pyplot as plt
+# %matplotlib inline
+import pandas as pd, matplotlib.pyplot as plt
 from capes import io
 
 csv = sorted(io.DATA_RAW.glob("*.csv"))[0]
