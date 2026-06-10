@@ -20,7 +20,10 @@ python -m ipykernel install --user --name capes-and-cowls --display-name "Python
 1. `notebooks/01_acquire` — download dataset + reference notebooks
 2. `notebooks/02_explore` — profile raw data
 3. `notebooks/03_clean` — produce `data/processed/marvel_dc_clean.parquet`
-4. `notebooks/04_visualize` — chart gallery → `reports/figures/`
+4. `notebooks/04_visualize` — basic chart gallery → `reports/figures/`
+5. `notebooks/05_hidden_gems` — the surprising stuff: power-law Zipf, '90s-bubble
+   streamgraph, villain-mortality lollipop, gender pyramid, LGBTQ+ timeline,
+   universe→fate Sankey → `reports/figures/`
 
 Notebooks are jupytext-paired: edit the `.py`, the `.ipynb` regenerates.
 
