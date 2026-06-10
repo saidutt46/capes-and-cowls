@@ -20,6 +20,11 @@
 # %matplotlib inline
 import pandas as pd, seaborn as sns, matplotlib.pyplot as plt
 import plotly.express as px
+import plotly.io as pio
+# VS Code throws "No renderer for application/vnd.plotly.v1+json" with the default
+# mimetype renderer. "notebook_connected" emits HTML+CDN plotly.js that renders
+# inline without any extension. (Headless nbconvert is unaffected.)
+pio.renderers.default = "notebook_connected"
 from capes import io, viz
 
 viz.apply_theme()
